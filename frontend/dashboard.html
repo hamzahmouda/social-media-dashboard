@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ✅ SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>📊 App</h2>
+
+        <button onclick="showSection('add', this)">➕ Add Video</button>
+
+        <!-- ✅ LISTS -->
+        <h3>📁 My Lists</h3>
+
+        <div id="listContainer"></div>
+
+        <button onclick="toggleListInput()">➕ New List</button>
+
+        <div id="createListBox" class="hidden">
+            <input id="listName" placeholder="List name">
+            <button onclick="createList()">Create</button>
+        </div>
+
+        <hr>
+
+        <button onclick="showSection('videos', this)">📋 My Videos</button>
+        <button onclick="showSection('stats', this)">📊 Statistics</button>
+
+        <button onclick="logout()">🚪 Logout</button>
+    </div>
+
+
+    <!-- ✅ MAIN -->
+    <div class="main">
+
+        <h3 id="userEmail"></h3>
+
+        <!-- ✅ ADD VIDEO -->
+        <div id="addSection" class="section">
+
+            <h3>🎬 Add Video</h3>
+
+            <select id="addListSelect"></select>
+
+            <input id="url" placeholder="Paste YouTube URL">
+
+            <button onclick="addVideo()">Add</button>
+
+        </div>
+
+
+        <!-- ✅ VIDEOS -->
+        <div id="videoSection" class="section hidden">
+
+            <h3>📋 My Videos</h3>
+
+            <button onclick="loadVideos()">🔄 Refresh</button>
+            <button onclick="exportExcel()">📁 Export Excel</button>
+
+            <table id="videoTable">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Views</th>
+                    <th>Duration</th>
+                    <th>Date</th>
+                    <th>Platform</th>
+                    <th>Open</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+        </div>
+
+
+        <!-- ✅ STATS ✅✅✅ VERY IMPORTANT -->
+        <div id="statsSection" class="section hidden">
+
+            <h3>📊 Analytics</h3>
+
+            <!-- ✅ KPI -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h4>Total Videos</h4>
+                    <p id="totalVideos">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Total Views</h4>
+                    <p id="totalViews">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Average Views</h4>
+                    <p id="avgViews">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Avg Duration</h4>
+                    <p id="avgDuration">0</p>
+                </div>
+
+            </div>
+
+            <!-- ✅ ✅✅ CHARTS FIX ✅✅ -->
+            <div class="charts-container">
+
+                <div class="chart-box">
+                    <h4 class="chart-title" id="viewsTitle">📊 Views</h4>
+                    <canvas id="viewsChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h4 class="chart-title" id="distributionTitle">📈 Distribution</h4>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/list.js"></script>
+<script src="js/video.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

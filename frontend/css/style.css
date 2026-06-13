@@ -1,0 +1,223 @@
+/* ✅ RESET GLOBAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+
+/* ✅ LAYOUT */
+.layout {
+    display: flex;
+}
+
+
+/* ✅ SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: linear-gradient(180deg, #1f2937, #111827);
+    color: white;
+
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.sidebar h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* ✅ BUTTONS SIDEBAR */
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+
+    background: transparent;
+    border: none;
+    color: white;
+
+    text-align: left;
+    font-size: 15px;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.sidebar button:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+
+.sidebar button.active {
+    background: #6366f1;
+}
+
+/* ✅ LIST BUTTONS */
+#listContainer button {
+    background: rgba(255,255,255,0.05);
+    font-size: 14px;
+    padding-left: 15px;
+}
+
+#listContainer button:hover {
+    background: #6366f1;
+}
+
+
+/* ✅ CREATE LIST BOX */
+#createListBox {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+#createListBox input {
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+
+/* ✅ SEPARATOR */
+.sidebar hr {
+    margin: 15px 0;
+    border: 0.5px solid rgba(255,255,255,0.2);
+}
+
+
+/* ✅ MAIN */
+.main {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* ✅ INPUTS AND SELECT */
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+
+/* ✅ GLOBAL BUTTON */
+button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    background: #6366f1;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+
+/* ✅ TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #6366f1;
+    color: white;
+}
+
+tr:hover {
+    background: #f0f0f0;
+}
+
+
+/* ✅ STATS GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-card h4 {
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* ✅ CHARTS */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* ✅ CONTROL SIZE */
+.chart-box canvas {
+    width: 100% !important;
+    height: 250px !important;
+}
+
+.chart-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
